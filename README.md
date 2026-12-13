@@ -1,15 +1,38 @@
-# SurfacePHP Editor
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Code Editor" width="100%"></a>
+</p>
 
-Native code editor and diff viewer. Install `surfacephp/editor` from a private Composer repository
-and rebuild your native app. The package selects the NSH `editor`
-feature through Composer metadata. It requires a feature-aware SurfacePHP SDK.
+<p align="center"><strong>Edit source code or compare two revisions in a native view.</strong></p>
+
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="src/Editor.php">PHP API</a> ·
+  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
+
+## Installation
+
+```sh
+composer require surfacephp/editor
+```
+
+Rebuild with a SurfacePHP SDK that supports `editor`.
+
+## Usage
+
+Show the difference between two PHP snippets:
 
 ```php
 use Surface\Editor\Editor;
 
-Editor::view('code', 'echo 42;', language: 'php');
+$diff = Editor::diff('revision', 'echo 40;', 'echo 42;');
 ```
+
+<details>
+<summary>API notes and limitations</summary>
 
 Use defaultValue for initial content and the change callback for edits. Editor::diff compares two strings.
 
-Use the returned node in your SurfacePHP component tree.
+</details>
